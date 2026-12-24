@@ -3,3 +3,4 @@ dist/
 CleanLock.app/Contents/MacOS/CleanLock
 CleanLock.app/Contents/Resources/AppIcon.icns
 CleanLock.app/Contents/_CodeSignature/
+.local-memory.md

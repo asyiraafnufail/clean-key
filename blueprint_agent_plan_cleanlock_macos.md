@@ -99,8 +99,28 @@ Agen harus mengeksekusi fase-fase berikut secara berurutan dan memverifikasi set
 ---
 
 ## 3. Definition of Done (Checklist Akhir)
-- [ ] `CleanLock.app` berhasil dikompilasi tanpa *error* atau *warning* kritis.
-- [ ] Aplikasi berjalan sebagai jendela desktop biasa (bukan *menu bar item*).
-- [ ] `Info.plist` valid (`plutil -lint` = `OK`).
-- [ ] Izin Accessibility ditangani dengan anggun tanpa *crash*.
-- [ ] `unlockInput()` selalu membersihkan *event tap* saat jendela ditutup.
+- [x] `CleanLock.app` berhasil dikompilasi tanpa *error* atau *warning* kritis.
+- [x] Aplikasi berjalan sebagai jendela desktop biasa (bukan *menu bar item*).
+- [x] `Info.plist` valid (`plutil -lint` = `OK`).
+- [x] Izin Accessibility ditangani dengan anggun tanpa *crash*.
+- [x] `unlockInput()` selalu membersihkan *event tap* saat jendela ditutup.
+
+---
+
+## 4. Status Pencapaian & Evolusi Implementasi (`v1.0.0`)
+
+Seluruh target MVP blueprint telah **100% tercapai** dan diperluas ke rilis publik **CleanLock v1.0.0**:
+
+- **Arsitektur Modular (`Sources/`):** Dipecah dari file tunggal menjadi `main.swift`, `AppDelegate.swift`, `LockBadgeView.swift`, `InputBlocker.swift`, `TouchBarController.swift`, dan `ScreenOverlayController.swift` (tetap *zero-dependency* tanpa `.xcodeproj`).
+- **UI Modern Compact (`360×310` pt, English):** Latar vibrancy `NSVisualEffectView`, adaptif Light/Dark Mode, `titlebarAppearsTransparent`, dan `isMovableByWindowBackground`.
+- **Animasi & Feedback Langsung:** `LockBadgeView` menampilkan SF Symbol gembok dengan animasi *spring scale* dan **pulse ring merah** saat tombol diblokir, ditambah **live blocked-key counter** & stopwatch/countdown.
+- **Fitur Tambahan:**
+  - **Auto-Unlock Timer:** `Off` | `30s` | `1m` | `2m` (persisted di `UserDefaults`).
+  - **Hide Touch Bar Strip:** Blank Touch Bar + virtual `esc`, auto-hide/restore Control Strip (`PresentationModeGlobal`), lengkap dengan pemulihan otomatis pasca Force Quit.
+  - **Black Screen Overlay:** Overlay layar hitam polos multi-display (`NSScreen.screens`, *live-toggleable*).
+  - **Accessibility Auto-Detection:** Otomatis beralih ke `"Ready to Clean"` saat izin diaktifkan di System Settings.
+- **Packaging & Rilis Publik:**
+  - **Custom App Icon:** `AppIcon.icns` (`1024×1024`) dibuat secara programatik lewat `scripts/generate_icon.swift`.
+  - **Universal Binary:** Native **`x86_64` + `arm64`** (`macOS 12.0 Monterey+`) melalui `scripts/build.sh` (termasuk auto-refresh metadata `touch` + `lsregister`).
+  - **Distribusi:** `scripts/package_release.sh` menghasilkan `dist/CleanLock-universal.dmg`, `dist/CleanLock-universal.zip`, dan `dist/SHA256SUMS.txt`, dengan catatan rilis siap pakai di `release/v1.0.0.md`.
+  - **Dokumentasi & Lisensi:** `README.md` profesional (ikon, preview screenshot `assets/ss.jpg`, badges, panduan Gatekeeper `xattr -cr`) dan `LICENSE` (MIT).
