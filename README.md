@@ -23,25 +23,6 @@
 
 ---
 
-## Preview
-
-<table>
-  <tr>
-    <th align="center">Ready to Clean</th>
-    <th align="center">Input Locked (Live Feedback)</th>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="assets/screenshot-ready.png?v=2" alt="CleanLock Ready to Clean" width="380" />
-    </td>
-    <td align="center">
-      <img src="assets/screenshot-locked.png?v=2" alt="CleanLock Input Locked" width="380" />
-    </td>
-  </tr>
-</table>
-
----
-
 ## Features
 
 - **Global Input Lock:** Intercepts `keyDown`, `keyUp`, modifier keys (`Shift`, `Cmd`, `Opt`, `Ctrl`), and system/media keys (`Volume`, `Brightness`) via `CGEventTap` with automatic re-enable on timeout.
