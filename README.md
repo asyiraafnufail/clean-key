@@ -32,10 +32,10 @@
   </tr>
   <tr>
     <td align="center">
-      <img src="assets/screenshot-ready.png" alt="CleanLock Ready to Clean" width="380" />
+      <img src="assets/screenshot-ready.png?v=2" alt="CleanLock Ready to Clean" width="380" />
     </td>
     <td align="center">
-      <img src="assets/screenshot-locked.png" alt="CleanLock Input Locked" width="380" />
+      <img src="assets/screenshot-locked.png?v=2" alt="CleanLock Input Locked" width="380" />
     </td>
   </tr>
 </table>
