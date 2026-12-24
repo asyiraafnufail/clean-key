@@ -47,6 +47,10 @@ final class InputBlocker {
     private var runLoopSource: CFRunLoopSource?
     private(set) var isLocked = false
 
+    var isAccessibilityTrusted: Bool {
+        return AXIsProcessTrusted()
+    }
+
     var onKeyBlocked: (() -> Void)?
 
     func lock() -> LockFailure? {

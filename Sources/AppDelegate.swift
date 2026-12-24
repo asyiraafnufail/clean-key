@@ -29,6 +29,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var hintLabel: NSTextField!
 
     private var sessionTimer: Timer?
+    private var permissionPollTimer: Timer?
+    private var waitingForAccessibilityPermission = false
     private var elapsedSeconds = 0
     private var autoUnlockTargetSeconds = 0
     private var blockedKeyCount = 0
@@ -45,12 +47,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
+    func applicationDidBecomeActive(_ notification: Notification) {
+        checkAccessibilityPermissionResolved()
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        stopPollingForAccessibilityPermission()
         unlockInput()
         return true
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        stopPollingForAccessibilityPermission()
         unlockInput()
     }
 
@@ -303,6 +311,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 statusLabel.textColor = .systemOrange
                 statsLabel.stringValue = "Permission needed to lock keyboard"
                 hintLabel.stringValue = "Enable CleanLock in System Settings > Privacy & Security > Accessibility, then retry."
+                startPollingForAccessibilityPermission()
             case .tapCreationFailed:
                 statusLabel.stringValue = "Failed to Lock Input"
                 statusLabel.textColor = .systemRed
@@ -317,6 +326,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
+        stopPollingForAccessibilityPermission()
         blockedKeyCount = 0
         elapsedSeconds = 0
         let seg = autoUnlockControl.selectedSegment
@@ -372,6 +382,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             hideControlStripSwitch.isEnabled = true
             updateUIForUnlockedState()
         }
+    }
+
+    private func startPollingForAccessibilityPermission() {
+        waitingForAccessibilityPermission = true
+        permissionPollTimer?.invalidate()
+        permissionPollTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+            self?.checkAccessibilityPermissionResolved()
+        }
+    }
+
+    private func stopPollingForAccessibilityPermission() {
+        permissionPollTimer?.invalidate()
+        permissionPollTimer = nil
+        waitingForAccessibilityPermission = false
+    }
+
+    private func checkAccessibilityPermissionResolved() {
+        guard waitingForAccessibilityPermission, !inputBlocker.isLocked else { return }
+        guard inputBlocker.isAccessibilityTrusted else { return }
+        stopPollingForAccessibilityPermission()
+        updateUIForUnlockedState()
     }
 
     private func updateLockedWindowLevel() {
