@@ -1,4 +1,4 @@
-# CleanLock v2 (macOS Utility)
+# CleanLock (macOS Utility)
 
 A lightweight, zero-dependency native macOS utility (`AppKit` + `QuartzCore` + `CoreGraphics`) to lock keyboard, modifier keys, media keys, and Touch Bar while cleaning your Mac.
 
@@ -7,7 +7,7 @@ A lightweight, zero-dependency native macOS utility (`AppKit` + `QuartzCore` + `
 - **macOS 12.0 (Monterey)** or later
 - **Universal Binary:** Native support for both **Apple Silicon (`arm64`)** and **Intel (`x86_64`)** Macs
 
-## Features (v2)
+## Features
 
 - **Compact Modern UI (`360×310` pt, English):** Native vibrancy background (`NSVisualEffectView`), draggable window background, and adaptive Light/Dark Mode.
 - **Animated Lock Badge & Live Pulse Feedback:** SF Symbol lock icon animates smoothly on lock/unlock and emits a crimson pulse ring whenever a key or media press is blocked.
@@ -19,7 +19,7 @@ A lightweight, zero-dependency native macOS utility (`AppKit` + `QuartzCore` + `
 
 ## Installation (Public Release)
 
-1. Download `CleanLock-2.0-universal.dmg` (or `.zip`) from Releases and drag `CleanLock.app` to **Applications**.
+1. Download `CleanLock-universal.dmg` (or `.zip`) from Releases and drag `CleanLock.app` to **Applications**.
 2. **Gatekeeper Note (Ad-hoc Signed Build):** Because this build is not notarized with a paid Apple Developer ID, macOS Gatekeeper may block the first launch. Run this once in Terminal to remove the quarantine flag:
    ```bash
    xattr -cr /Applications/CleanLock.app
