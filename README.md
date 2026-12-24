@@ -23,6 +23,14 @@
 
 ---
 
+## Preview
+
+<p align="center">
+  <img src="assets/ss.jpg" alt="CleanLock Preview" width="760" />
+</p>
+
+---
+
 ## Features
 
 - **Global Input Lock:** Intercepts `keyDown`, `keyUp`, modifier keys (`Shift`, `Cmd`, `Opt`, `Ctrl`), and system/media keys (`Volume`, `Brightness`) via `CGEventTap` with automatic re-enable on timeout.
@@ -93,6 +101,7 @@ clean-key/
 │   └── generate_screenshots.swift    # README preview screenshot renderer
 ├── assets/
 │   ├── icon.png
+│   ├── ss.jpg
 │   ├── screenshot-ready.png
 │   └── screenshot-locked.png
 ├── LICENSE
