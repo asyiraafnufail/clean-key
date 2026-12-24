@@ -13,6 +13,8 @@ rm -f /tmp/CleanLock-x86_64 /tmp/CleanLock-arm64
 
 chmod +x CleanLock.app/Contents/MacOS/CleanLock
 codesign --force --deep --sign - CleanLock.app
+touch CleanLock.app
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f CleanLock.app >/dev/null 2>&1 || true
 
 file CleanLock.app/Contents/Resources/AppIcon.icns
 lipo -info CleanLock.app/Contents/MacOS/CleanLock
